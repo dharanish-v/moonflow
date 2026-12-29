@@ -1,6 +1,6 @@
 # Keeping Moonflow working, for years
 
-Moonflow v1.0.0 is feature-frozen (ADR-052). It has no server, no account and no network dependency at runtime, so it keeps working as long as iOS supports home-screen web apps and the phone keeps its data. This page is the whole maintenance routine.
+Without an account, Moonflow has no server and no network dependency at runtime, so it keeps working as long as iOS supports home-screen web apps and the phone keeps its data. The optional account does need a server: see "The sync server" below. This page is the whole maintenance routine.
 
 ## Once a year (about 10 minutes)
 

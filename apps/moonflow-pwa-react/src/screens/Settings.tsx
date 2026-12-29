@@ -266,7 +266,13 @@ export function SettingsScreen() {
           <p className="mt-1 text-xs text-muted-foreground">
             {birthYearError
               ? `Enter a year between 1920 and ${new Date().getFullYear() - 10}, or leave it empty.`
-              : 'Only used to suggest perimenopause mode from age 40. Stays on this phone.'}
+              : `Only used to suggest perimenopause mode from age 40. ${
+                  settings.account
+                    ? "Copied to Moonflow's server with your cycle settings."
+                    : accountsEnabled()
+                      ? 'Stays on this phone unless you sign in to an account.'
+                      : 'Stays on this phone.'
+                }`}
           </p>
         </div>
         <Separator />

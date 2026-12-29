@@ -65,7 +65,11 @@ export function ExportSheet({
       <DrawerContent className="mx-auto max-w-[26rem] px-4 pb-5">
         <DrawerHeader className="px-0">
           <DrawerTitle>Export data</DrawerTitle>
-          <DrawerDescription>Your data only exists on this phone — a backup is the only way to keep it safe.</DrawerDescription>
+          <DrawerDescription>
+            {settings.account
+              ? "Your synced logs are also on Moonflow's server. A backup is a copy only you control."
+              : 'Your data only exists on this phone — a backup is the only way to keep it safe.'}
+          </DrawerDescription>
         </DrawerHeader>
 
         <div className="flex flex-col gap-2">

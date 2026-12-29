@@ -53,6 +53,28 @@ describe('Account (T98)', () => {
     expect(await screen.findByText('What an account means')).toBeInTheDocument();
     expect(screen.getByText(/stored unencrypted\. The server's admin and the hosting provider can read them/)).toBeInTheDocument();
     expect(screen.getByText(/never leave it/)).toBeInTheDocument();
+    expect(screen.getByText(/including your birth year if you added it, are copied to Moonflow's server/)).toBeInTheDocument();
+  });
+
+  it('says where the birth year goes: this phone, or the server once signed in', async () => {
+    const { unmount } = await renderSettings();
+    expect(screen.getByText(/stays on this phone unless you sign in to an account/i)).toBeInTheDocument();
+    unmount();
+    await renderSettings(SESSION);
+    expect(screen.getByText(/copied to Moonflow's server with your cycle settings/i)).toBeInTheDocument();
+    expect(screen.queryByText(/from age 40\. Stays on this phone/i)).not.toBeInTheDocument();
+  });
+
+  it('the export sheet says the data is only on this phone, unless signed in', async () => {
+    const openExport = () => fireEvent.click(screen.getByRole('button', { name: /export data/i }));
+    const { unmount } = await renderSettings();
+    openExport();
+    expect(await screen.findByText(/your data only exists on this phone/i)).toBeInTheDocument();
+    unmount();
+    await renderSettings(SESSION);
+    openExport();
+    expect(await screen.findByText(/your synced logs are also on Moonflow's server/i)).toBeInTheDocument();
+    expect(screen.queryByText(/your data only exists on this phone/i)).not.toBeInTheDocument();
   });
 
   it('needs a 10-character password, a match and the acknowledgement to create an account', async () => {

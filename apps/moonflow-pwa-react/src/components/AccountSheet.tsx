@@ -365,7 +365,10 @@ function Disclosure() {
     <div className="mb-2 rounded-md bg-muted/50 p-3">
       <p className="mb-1.5 text-sm font-medium text-foreground">What an account means</p>
       <ul className="list-disc space-y-1 pl-4 text-xs text-muted-foreground">
-        <li>Your logs and cycle settings are copied to Moonflow's server, so your other devices can get them.</li>
+        <li>
+          Your logs and cycle settings, including your birth year if you added it, are copied to Moonflow's server, so
+          your other devices can get them.
+        </li>
         <li>
           They're stored unencrypted. The server's admin and the hosting provider can read them, and so could anyone who
           breaks in.
