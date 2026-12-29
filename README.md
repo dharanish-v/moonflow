@@ -1,8 +1,6 @@
 # Moonflow
 
-**v1.0.0: feature-complete and frozen** (see `docs/maintenance.md`).
-
-A private, local-only period tracker for iPhone. No account, no server, and no data leaves your phone: the page's Content Security Policy blocks every network request.
+A private period tracker for iPhone. Without an account, everything you log stays on your phone and the app sends nothing. An account is optional, and only for syncing your devices and push reminders. [What an account shares](#what-an-account-shares) says exactly what that means.
 
 It installs as a home-screen web app, so there's no App Store and no Apple developer account.
 
@@ -26,7 +24,20 @@ Things to know:
 - **Predictions:** built from your last 6 valid cycles, always shown as a range. Irregular cycles are flagged, a missed log is detected, and a period past its range shows as "late · N days". The fertile window is shown as an estimate only; it is **not** birth control. Predictions can be paused (pregnancy, breastfeeding, hormonal birth control).
 - **Insights:** cycle and period averages, when symptoms usually show up, calm health notes based on the FIGO criteria, search across all logs, and a printable report for a doctor.
 - **Privacy:** a PIN lock (salted PBKDF2), a duress PIN that opens an empty decoy, "Erase all data", and a blank app-switcher snapshot.
-- **Backups:** encrypted by default (AES-256-GCM), with a readable CSV option. Calendar reminders come from an `.ics` file, so no server is involved.
+- **Backups:** encrypted by default (AES-256-GCM), with a readable CSV option.
+- **Reminders:** a calendar file (`.ics`) that needs no account, or push notifications if you're signed in.
+
+## What an account shares
+
+You choose to sign in under Settings → Account, or during setup. Until then, none of this applies.
+
+- **What is copied:** your email address, logs and cycle settings, including your birth year if you added it, go to Moonflow's server, hosted on PocketHost.
+- **Who can read it:** it's stored **unencrypted**. The server's admin and the hosting provider can read it, and so could anyone who breaks in.
+- **Push reminders:** the server also stores where to send each reminder and when, which reveals your predicted dates. The notification itself carries no content.
+- **What stays on the phone:** your PIN, duress PIN and theme.
+- **Leaving:** deleting the account removes everything from the server. Signing out or deleting it doesn't change the data on your phone.
+
+The page's Content Security Policy lets the app contact that one server and blocks requests to any other site.
 
 ## Repo layout
 
